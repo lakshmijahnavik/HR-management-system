@@ -1,0 +1,136 @@
+/* style.css - one stylesheet shared by every page.
+   Layout uses flexbox (nav, toolbar) and grid (forms).
+   "rem" units scale with the browser font size; the @media rule at the
+   bottom adjusts things for phones. */
+
+* { box-sizing: border-box; }               /* padding does not make boxes wider */
+
+:root {                                     /* colours defined once, reused below */
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --green: #16a34a;
+  --red: #dc2626;
+  --amber: #d97706;
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --border: #d1d5db;
+  --text: #1f2937;
+  --muted: #6b7280;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* ---------- navigation bar (flexbox) ---------- */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  background: #111827;
+  padding: 0.6rem 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.navbar .brand { color: #fff; font-weight: bold; margin-right: 1rem; }
+.navbar a { color: #d1d5db; text-decoration: none; padding: 0.4rem 0.7rem; border-radius: 6px; }
+.navbar a:hover { background: #374151; color: #fff; }
+.navbar a.active { background: var(--blue); color: #fff; }
+
+/* ---------- page container and cards ---------- */
+.container { max-width: 1100px; margin: 1.25rem auto; padding: 0 1rem; }
+h1 { margin: 0 0 1rem; font-size: 1.6rem; }
+h2 { margin: 0 0 0.75rem; font-size: 1.2rem; }
+.card {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- success / error message box (sticks below the nav) ---------- */
+.message {
+  display: none;                            /* hidden until showMessage() runs */
+  position: sticky;
+  top: 3.4rem;
+  z-index: 9;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+.message.success { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.message.error   { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* ---------- forms (grid) ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* as many columns as fit */
+  gap: 1rem;
+}
+.field label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.25rem; }
+.field.full { grid-column: 1 / -1; }        /* stretch across every column */
+input, select, textarea {
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+.form-actions { margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* ---------- buttons ---------- */
+button {
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: #fff;
+  background: var(--blue);
+}
+button:hover { background: var(--blue-dark); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.secondary { background: #6b7280; }
+button.approve { background: var(--green); }
+button.reject, button.danger { background: var(--red); }
+button.small { padding: 0.3rem 0.6rem; font-size: 0.85rem; }
+
+/* ---------- toolbar above the employee table (flexbox) ---------- */
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
+.toolbar input  { flex: 2 1 220px; width: auto; }
+.toolbar select { flex: 1 1 180px; width: auto; }
+.count { color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; }           /* table scrolls sideways on small screens */
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+th { background: #f9fafb; font-size: 0.8rem; text-transform: uppercase; color: var(--muted); }
+tr:hover td { background: #f9fafb; }
+td.wrap { white-space: normal; min-width: 160px; }
+td.actions button { margin-right: 0.3rem; }
+.empty { color: var(--muted); text-align: center; padding: 1.5rem; }
+
+/* ---------- status badges ---------- */
+.badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: bold; }
+.badge.pending  { background: #fef3c7; color: #92400e; }
+.badge.approved { background: #dcfce7; color: #166534; }
+.badge.rejected { background: #fee2e2; color: #991b1b; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 600px) {
+  .container { margin-top: 0.75rem; }
+  h1 { font-size: 1.3rem; }
+  .card { padding: 1rem; }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply Leave - HR System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav id="navbar"></nav>
+
+  <main class="container">
+    <h1>Apply for Leave</h1>
+    <div id="message" class="message"></div>
+
+    <section class="card">
+      <form id="leaveForm" novalidate>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="employee_id">Employee *</label>
+            <select id="employee_id"></select>
+          </div>
+          <div class="field"><label for="start_date">Start date *</label><input id="start_date" type="date"></div>
+          <div class="field"><label for="end_date">End date *</label><input id="end_date" type="date"></div>
+          <div class="field full">
+            <label for="reason">Reason *</label>
+            <textarea id="reason" rows="3" maxlength="255"></textarea>
+          </div>
+        </div>
+        <div class="form-actions"><button type="submit" id="submitBtn">Submit Request</button></div>
+      </form>
+    </section>
+
+    <!-- Leave history of whichever employee is selected above -->
+    <section class="card">
+      <h2>Leave history</h2>
+      <div class="table-wrap">
+        <table id="historyTable">
+          <thead>
+            <tr><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Status</th><th>Applied on</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/leave.js"></script>
+</body>
+</html>

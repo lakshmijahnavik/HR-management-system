@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - HR System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav id="navbar"></nav>
+
+  <main class="container">
+    <h1>Reports</h1>
+    <div id="message" class="message"></div>
+
+    <section class="card">
+      <h2>Headcount per department</h2>
+      <div class="table-wrap"><table id="headcountTable"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Approved leave days per employee per month</h2>
+      <div class="toolbar">
+        <label for="monthPicker">Month:</label>
+        <input id="monthPicker" type="month" style="flex: 0 1 200px">
+        <button type="button" id="allMonthsBtn" class="secondary small">Show all months</button>
+      </div>
+      <div class="table-wrap"><table id="leaveDaysTable"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Employees with no leave requests</h2>
+      <div class="table-wrap"><table id="noLeaveTable"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Top earner in each department</h2>
+      <div class="table-wrap"><table id="topEarnersTable"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Employees earning above their department average</h2>
+      <div class="table-wrap"><table id="aboveAverageTable"></table></div>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employees - HR System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav id="navbar"></nav>
+
+  <main class="container">
+    <h1>Employees</h1>
+    <div id="message" class="message"></div>
+
+    <!-- ===== Add / Edit form ===== -->
+    <section class="card">
+      <h2 id="formTitle">Add Employee</h2>
+      <!-- novalidate: we do our own validation in JavaScript so messages look the same everywhere -->
+      <form id="employeeForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="first_name">First name *</label><input id="first_name" type="text" maxlength="50"></div>
+          <div class="field"><label for="last_name">Last name *</label><input id="last_name" type="text" maxlength="50"></div>
+          <div class="field"><label for="email">Email *</label><input id="email" type="email" maxlength="100"></div>
+          <div class="field"><label for="phone">Phone (7-15 digits)</label><input id="phone" type="text" maxlength="15"></div>
+          <div class="field"><label for="hire_date">Hire date *</label><input id="hire_date" type="date"></div>
+          <div class="field"><label for="salary">Monthly salary *</label><input id="salary" type="number" min="1" step="0.01"></div>
+          <div class="field"><label for="job_id">Job *</label><select id="job_id"></select></div>
+          <div class="field"><label for="department_id">Department *</label><select id="department_id"></select></div>
+          <div class="field"><label for="manager_id">Manager</label><select id="manager_id"></select></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="saveBtn">Add Employee</button>
+          <button type="button" id="cancelEdit" class="secondary" style="display:none">Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Search, filter and table ===== -->
+    <section class="card">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search by name or email...">
+        <select id="departmentFilter"><option value="">All departments</option></select>
+        <span id="count" class="count"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="employeeTable">
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Email</th><th>Department</th>
+              <th>Job</th><th>Salary</th><th>Hired</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/jquery.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/employees.js"></script>
+</body>
+</html>
